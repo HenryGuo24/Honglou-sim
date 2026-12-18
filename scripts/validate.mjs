@@ -2,7 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
+const readJson = (rel) => {
+  const full = path.join(root, rel);
+  const raw = fs.readFileSync(full, "utf8").replace(/^\uFEFF/, "").trim();
+  if (!raw) throw new Error(`JSON 文件为空: ${rel}`);
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    throw new Error(`JSON 解析失败 (${rel}): ${err.message}`);
+  }
+};
+
 
 const items = readJson("data/items.json");
 const events = readJson("data/events.json");
@@ -47,3 +57,4 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`校验通过：共检查 ${charIds.size} 位人物、${itemIds.size} 件物品、${eventIds.size} 个事件。`);
+

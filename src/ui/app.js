@@ -3,7 +3,15 @@ let bundle = null;
 
 async function init() {
   const res = await fetch("./data/bundle.json");
-  bundle = await res.json();
+  if (!res.ok) {
+    throw new Error(`bundle.json 请求失败: HTTP ${res.status}`);
+  }
+  const text = await res.text();
+  try {
+    bundle = JSON.parse(text);
+  } catch {
+    throw new Error(`bundle.json 非法 JSON: ${text.slice(0, 120)}`);
+  }
   renderHome();
 }
 
@@ -74,17 +82,3 @@ function renderStory(ch, step) {
 init().catch(err => {
   appEl.innerHTML = `<div class="card">加载失败：${err.message}</div>`;
 });
-
-async function init() {
-  const res = await fetch("./data/bundle.json");
-  if (!res.ok) {
-    throw new Error(`bundle.json 请求失败: HTTP ${res.status}`);
-  }
-  const text = await res.text();
-  try {
-    bundle = JSON.parse(text);
-  } catch {
-    throw new Error(`bundle.json 非法 JSON: ${text.slice(0, 120)}`);
-  }
-  renderHome();
-}
