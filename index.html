@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>红楼梦·太虚幻境</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      background: #f6f1e7;
+      color: #2c241b;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      padding: 20px 18px 40px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: rgba(255, 252, 245, 0.92);
+      border: 1px solid #d8c8ad;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+      box-shadow: 0 4px 16px rgba(44, 36, 27, 0.06);
+    }
+    h1 { font-size: 26px; margin: 10px 0 6px; letter-spacing: 2px; }
+    .sub { color: #7a6a53; font-size: 13px; margin: 0 0 16px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #b58d52;
+      background: #8f2d2d;
+      color: #fffaf0;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: #5c4931;
+      border-color: #cbb89a;
+    }
+    .node { line-height: 1.8; font-size: 15px; border-bottom: 1px dashed #e2d5be; padding: 8px 0; }
+    .age { color: #8f2d2d; font-weight: bold; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">正在进入太虚幻境……</div>
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>
