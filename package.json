@@ -1,0 +1,11 @@
+{
+  "name": "honglou-sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/validate.mjs && node scripts/build.mjs",
+    "serve": "npx --yes serve dist -l 4173"
+  }
+}

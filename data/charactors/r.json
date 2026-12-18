@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ruizhu",
+    "name": "瑞珠",
+    "rarity": "R",
+    "gender": "female",
+    "ageGroup": "youth",
+    "tags": ["maid", "tragic"],
+    "items": [],
+    "events": ["tianxianglou_shock"],
+    "fixedNodes": [
+      { "age": 0, "text": "你出生在贫苦农家，父母皆为耕作之人。" },
+      { "age": 7, "text": "家乡荒年，父母以一两银子将你卖入贾府为婢。" },
+      { "age": 10, "text": "你侍奉新过门的秦氏，见她温和宽厚，心下安定。" },
+      { "age": 15, "text": "你往天香楼取物，撞见秦氏与贾珍私会，魂飞魄散。" }
+    ],
+    "randomPool": [
+      { "ageRange": [11, 14], "text": "秋日替秦氏晒衣检书，院中桂花落满衣襟。" }
+    ],
+    "branchNode": {
+      "age": 17,
+      "prompt": "夜半秦氏骤逝，贾府大乱，贾珍哀恸失态。你打算：",
+      "choices": [
+        { "label": "A. 自尽，将秘密带入地下", "endingId": "ruizhu_end_1" },
+        { "label": "B. 逃遁出府", "endingId": "ruizhu_end_2" },
+        { "label": "C. 愿为秦氏守孝", "endingId": "ruizhu_end_3" }
+      ]
+    },
+    "endings": {
+      "ruizhu_end_1": { "title": "殉主全节", "summary": "烈性撞柱而亡，原著以此暗写警幻案前之义。" },
+      "ruizhu_end_2": { "title": "风声鹤唳", "summary": "潜逃数日后遭黑衣人灭口，无声消逝。" },
+      "ruizhu_end_3": { "title": "青灯伴灵", "summary": "与宝珠同守灵堂，余生再不问府外风云。" }
+    }
+  }
+]
