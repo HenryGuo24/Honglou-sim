@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "poet",
+    "name": "能诗会赋",
+    "rarity": "UR",
+    "type": "positive",
+    "boostTags": [
+      "poet"
+    ],
+    "description": "提升林黛玉、薛宝钗、史湘云、妙玉等诗才人物权重。"
+  },
+  {
+    "id": "capable",
+    "name": "精明强干",
+    "rarity": "SR",
+    "type": "positive",
+    "boostTags": [
+      "capable"
+    ],
+    "description": "提升王熙凤、贾探春等治家理政型人物权重。"
+  },
+  {
+    "id": "ill_luck",
+    "name": "飞来横祸",
+    "rarity": "R",
+    "type": "negative",
+    "boostTags": [
+      "tragic"
+    ],
+    "description": "提升香菱、瑞珠、司棋等命运多舛人物权重。"
+  },
+  {
+    "id": "gentle",
+    "name": "温柔敦厚",
+    "rarity": "SR",
+    "type": "positive",
+    "boostTags": [
+      "gentle"
+    ],
+    "description": "提升袭人、平儿、薛宝钗等温润周全型人物权重。"
+  },
+  {
+    "id": "lust",
+    "name": "酒色之徒",
+    "rarity": "R",
+    "type": "negative",
+    "boostTags": [
+      "lust"
+    ],
+    "description": "提升贾珍、贾琏、薛蟠等人物权重。"
+  },
+  {
+    "id": "frail",
+    "name": "体弱多病",
+    "rarity": "R",
+    "type": "negative",
+    "boostTags": [
+      "frail"
+    ],
+    "description": "提升林黛玉、秦可卿、柳五儿等弱质人物权重。"
+  }
+]

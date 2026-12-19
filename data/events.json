@@ -1,8 +1,74 @@
 [
   {
     "id": "tianxianglou_shock",
-    "title": "天香楼惊变",
-    "chapter": "《红楼梦》第13回前后（隐伏）",
+    "name": "天香楼惊变",
+    "chapter": "第13回前后（隐伏）",
     "summary": "瑞珠撞破秦氏与贾珍私会，埋下祸根。"
+  },
+  {
+    "id": "daiyu_buries_flowers",
+    "name": "黛玉葬花",
+    "chapter": "第27回",
+    "summary": "花谢花飞花满天，红消香断有谁怜。"
+  },
+  {
+    "id": "haitang_poetry_club",
+    "name": "海棠结社",
+    "chapter": "第37回",
+    "summary": "探春起意，大观园众姐妹结海棠诗社。"
+  },
+  {
+    "id": "tanchun_reforms",
+    "name": "敏探春兴利除宿弊",
+    "chapter": "第55-56回",
+    "summary": "协理荣国府，推行园中承包制。"
+  },
+  {
+    "id": "manage_ningguofu",
+    "name": "协理宁国府",
+    "chapter": "第13-14回",
+    "summary": "凤姐整顿宁府丧仪，威严立规。"
+  },
+  {
+    "id": "trap_jia_rui",
+    "name": "毒设相思局",
+    "chapter": "第12回",
+    "summary": "凤姐戏弄贾瑞，终致其丧命。"
+  },
+  {
+    "id": "xiangling_learns_poetry",
+    "name": "香菱学诗",
+    "chapter": "第48回",
+    "summary": "香菱拜黛玉为师，梦中得诗。"
+  },
+  {
+    "id": "xiren_admonishes_baoyu",
+    "name": "贤袭人娇嗔箴宝玉",
+    "chapter": "第19回",
+    "summary": "袭人以三件事规劝宝玉改习气。"
+  },
+  {
+    "id": "ningfu_extravagance",
+    "name": "宁府奢靡",
+    "chapter": "第13回",
+    "summary": "秦氏丧事耗费巨资，尽显豪奢。"
+  },
+  {
+    "id": "siqi_expelled",
+    "name": "司棋被逐",
+    "chapter": "第74回",
+    "summary": "抄检大观园搜出私物，司棋坦荡受逐。"
+  },
+  {
+    "id": "jiaoda_curses",
+    "name": "焦大醉骂",
+    "chapter": "第7回",
+    "summary": "焦大酒后痛骂宁府秽行，惊动上下。"
+  },
+  {
+    "id": "rose_dew_case",
+    "name": "玫瑰露案",
+    "chapter": "第60-61回",
+    "summary": "茯苓霜与玫瑰露风波，牵连柳五儿。"
   }
 ]

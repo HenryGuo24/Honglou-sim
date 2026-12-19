@@ -1,1 +1,199 @@
-[]
+[
+  {
+    "id": "lindaiyu",
+    "name": "林黛玉",
+    "rarity": "UR",
+    "gender": "female",
+    "ageGroup": "youth",
+    "tags": [
+      "poet",
+      "fragile",
+      "12chai"
+    ],
+    "items": [
+      "jiangzhu_herb",
+      "poem_handkerchief"
+    ],
+    "events": [
+      "daiyu_buries_flowers"
+    ],
+    "traitsHint": [
+      "poet",
+      "frail"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你本是西方灵河岸上三生石畔一株绛珠仙草，因受甘露之惠，愿以一生眼泪还报。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          10,
+          15
+        ],
+        "text": "秋窗风雨夕，你对着芭蕉题诗，听得滴答声心绪难平。"
+      }
+    ],
+    "branchNode": null,
+    "endings": {}
+  },
+  {
+    "id": "jiatanchun",
+    "name": "贾探春",
+    "rarity": "UR",
+    "gender": "female",
+    "ageGroup": "youth",
+    "tags": [
+      "capable",
+      "poet",
+      "12chai",
+      "bold"
+    ],
+    "items": [
+      "tanchun_kite"
+    ],
+    "events": [
+      "haitang_poetry_club",
+      "tanchun_reforms"
+    ],
+    "traitsHint": [
+      "capable",
+      "poet"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你生于荣国府，乃贾政与赵姨娘所生，虽为庶出，却生得削肩细腰、才自清明志自高。"
+      },
+      {
+        "age": 12,
+        "text": "你搬入大观园秋爽斋，三间屋子打通，阔朗轩敞，最喜书法与花木。"
+      },
+      {
+        "age": 14,
+        "text": "你发起海棠诗社，自号“蕉下客”，拉着黛玉、宝钗、宝玉等姐妹题咏起社，风头一时无两。"
+      },
+      {
+        "age": 15,
+        "text": "王熙凤病重，王夫人命你与李纨、薛宝钗协理荣国府。你兴利除弊，雷厉风行，连赵姨娘哭闹也不徇私情。"
+      },
+      {
+        "age": 16,
+        "text": "抄检大观园之夜，王善保家的肆意翻箱倒柜，你掌掴老奴，怒斥“可知这样大族人家，若从外头杀来，一时是杀不死的，这是古人曾说的‘百足之虫，死而不僵’，必须先从家里自杀自残起来，才能一败涂地！”"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          10,
+          14
+        ],
+        "text": "你在秋爽斋窗下临帖，案上摆着大砚台与颜体字帖，侍书在旁研墨。"
+      }
+    ],
+    "branchNode": {
+      "age": 18,
+      "prompt": "贾府日渐衰微，海外藩王求亲，长辈欲送你远嫁海疆。你如何抉择？",
+      "choices": [
+        {
+          "label": "A. 顺应大势，远嫁海疆（原著方向）",
+          "endingId": "tanchun_end_1"
+        },
+        {
+          "label": "B. 尽力劝谏家族革新，留守待变",
+          "endingId": "tanchun_end_2"
+        }
+      ]
+    },
+    "endings": {
+      "tanchun_end_1": {
+        "title": "东风孤帆",
+        "summary": "清明涕送江边望，千里东风一梦遥。你远嫁海疆，虽脱离荣府泥潭，却终身难归故土。"
+      },
+      "tanchun_end_2": {
+        "title": "大厦难扶",
+        "summary": "你虽竭力整顿族务，终究难挽倾颓大势，空留一声叹息。"
+      }
+    }
+  },
+  {
+    "id": "wangxifeng",
+    "name": "王熙凤",
+    "rarity": "UR",
+    "gender": "female",
+    "ageGroup": "adult",
+    "tags": [
+      "capable",
+      "bold",
+      "12chai",
+      "wealth"
+    ],
+    "items": [
+      "feng_ledger"
+    ],
+    "events": [
+      "manage_ningguofu",
+      "trap_jia_rui"
+    ],
+    "traitsHint": [
+      "capable"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你生于金陵王家，自幼被当作男儿教养，泼辣精明，不识字却账目清亮。"
+      },
+      {
+        "age": 18,
+        "text": "你嫁入荣国府长房贾琏为妻，不久便凭雷霆手段掌管荣国府内务，人称“凤辣子”。"
+      },
+      {
+        "age": 20,
+        "text": "林黛玉初进贾府，你一声“我来迟了，不曾迎接远客”未见其人先闻其声，尽显八面玲珑。"
+      },
+      {
+        "age": 21,
+        "text": "秦可卿病逝，你协理宁国府丧事，五件事井井有条，威震两府上下。"
+      },
+      {
+        "age": 22,
+        "text": "你暗中放高利贷、包揽诉讼，铁槛寺一案逼死张金哥与守备公子，赚得三千两银子。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          19,
+          23
+        ],
+        "text": "你在房里拨着算盘听平儿回话，眉梢一挑便算清了几房的月例银子。"
+      }
+    ],
+    "branchNode": {
+      "age": 25,
+      "prompt": "贾琏偷娶尤二姐，被你察觉。你打算如何处置？",
+      "choices": [
+        {
+          "label": "A. 笑里藏刀，借刀杀人（原著方向）",
+          "endingId": "feng_end_1"
+        },
+        {
+          "label": "B. 隐忍不发，留作退路",
+          "endingId": "feng_end_2"
+        }
+      ]
+    },
+    "endings": {
+      "feng_end_1": {
+        "title": "机关算尽",
+        "summary": "你逼死尤二姐，却也损耗福报与名声；贾府败落时病骨支离，哭向金陵事更哀。"
+      },
+      "feng_end_2": {
+        "title": "退一步海阔",
+        "summary": "你罕见地收敛锋芒，虽失了几分威势，反倒少了几笔血债与怨怼。"
+      }
+    }
+  }
+]

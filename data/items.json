@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "jiangzhu_herb",
+    "name": "绛珠仙草",
+    "rarity": "UR",
+    "summary": "木石前盟之缘起。"
+  },
+  {
+    "id": "poem_handkerchief",
+    "name": "题诗旧帕",
+    "rarity": "SSR",
+    "summary": "寄寓血泪与诗魂。"
+  },
+  {
+    "id": "tanchun_kite",
+    "name": "软翅凤凰风筝",
+    "rarity": "SR",
+    "summary": "探春所制风筝，暗喻远嫁飘零之志。"
+  },
+  {
+    "id": "feng_ledger",
+    "name": "荣府内务总账",
+    "rarity": "UR",
+    "summary": "记载荣国府日常开销与月例。"
+  },
+  {
+    "id": "pomegranate_skirt",
+    "name": "石榴红裙",
+    "rarity": "SR",
+    "summary": "夫妻蕙与并蒂菱之典故见证。"
+  },
+  {
+    "id": "red_silk_belt",
+    "name": "松花汗巾子",
+    "rarity": "SSR",
+    "summary": "宝玉与蒋玉菡互换之物，暗伏袭人姻缘。"
+  },
+  {
+    "id": "tianxiang_lantern",
+    "name": "天香楼旧灯",
+    "rarity": "SR",
+    "summary": "宁国府秘辛的沉默见证。"
+  },
+  {
+    "id": "pan_love_letter",
+    "name": "潘又安情书",
+    "rarity": "R",
+    "summary": "大观园私情败露之物证。"
+  }
+]

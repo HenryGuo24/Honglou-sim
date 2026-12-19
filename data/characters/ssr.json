@@ -1,1 +1,125 @@
-[]
+[
+  {
+    "id": "xiangling",
+    "name": "香菱",
+    "rarity": "SSR",
+    "gender": "female",
+    "ageGroup": "youth",
+    "tags": [
+      "poet",
+      "tragic",
+      "gentle"
+    ],
+    "items": [
+      "pomegranate_skirt"
+    ],
+    "events": [
+      "xiangling_learns_poetry"
+    ],
+    "traitsHint": [
+      "poet",
+      "ill_luck"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你原名甄英莲，是姑苏乡绅甄士隐的独女，眉心一点胭脂记，极受父母疼爱。"
+      },
+      {
+        "age": 3,
+        "text": "元宵佳节看灯时，家仆霍启失察，你被人贩子拐走，从此骨肉分离。"
+      },
+      {
+        "age": 12,
+        "text": "人贩子将你转卖给薛蟠，薛蟠为抢你打死冯渊，你从此成为薛家妾室，改名“香菱”。"
+      },
+      {
+        "age": 15,
+        "text": "薛蟠外出经商，你搬进大观园，拜林黛玉为师苦学作诗，竟至梦中吟出佳句。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          14,
+          16
+        ],
+        "text": "你蹲在廊下翻看王维诗集，念得痴了，连裙角沾了灰也不觉。"
+      }
+    ],
+    "branchNode": null,
+    "endings": {}
+  },
+  {
+    "id": "xiren",
+    "name": "花袭人",
+    "rarity": "SSR",
+    "gender": "female",
+    "ageGroup": "adult",
+    "tags": [
+      "gentle",
+      "maid",
+      "loyal"
+    ],
+    "items": [
+      "red_silk_belt"
+    ],
+    "events": [
+      "xiren_admonishes_baoyu"
+    ],
+    "traitsHint": [
+      "gentle"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你本姓花，出生在京城普通人家，因家贫自幼被卖入贾府为婢。"
+      },
+      {
+        "age": 10,
+        "text": "你先侍奉贾母，因性情和顺、做事周全，贾母将你拨给了贾宝玉，取名“袭人”。"
+      },
+      {
+        "age": 15,
+        "text": "你与宝玉感情日笃，处处替他打点衣食起居，也时常规劝他读书走仕途经济之路。"
+      },
+      {
+        "age": 16,
+        "text": "你在王夫人面前委婉进言，深得信任，王夫人暗中将你的月例提至姨娘待遇。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          13,
+          17
+        ],
+        "text": "夜深灯下，你替宝玉缝补雀金裘的里衬，顺手检查第二日要换的衣物。"
+      }
+    ],
+    "branchNode": {
+      "age": 19,
+      "prompt": "贾府变故后，宝玉出走，家人为你议亲。你是否改嫁？",
+      "choices": [
+        {
+          "label": "A. 顺应命运，嫁给蒋玉菡",
+          "endingId": "xiren_end_1"
+        },
+        {
+          "label": "B. 终生守候，不愿改嫁",
+          "endingId": "xiren_end_2"
+        }
+      ]
+    },
+    "endings": {
+      "xiren_end_1": {
+        "title": "红汗巾缘",
+        "summary": "你终究嫁给了当年与宝玉互换汗巾子的蒋玉菡，平淡度过余生。"
+      },
+      "xiren_end_2": {
+        "title": "空候一生",
+        "summary": "你守着旧物苦等，终未能等到宝玉归来。"
+      }
+    }
+  }
+]

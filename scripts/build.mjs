@@ -14,6 +14,8 @@ for (const dir of ["src", "assets"]) {
   }
 }
 
+fs.cpSync("assets", path.join(dist, "assets"), { recursive: true });
+
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
 const characters = ["ur.json", "ssr.json", "sr.json", "r.json"].flatMap((f) =>
   readJson(path.join("data/characters", f))

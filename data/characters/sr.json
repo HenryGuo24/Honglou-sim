@@ -1,1 +1,166 @@
-[]
+[
+  {
+    "id": "jiazhen",
+    "name": "贾珍",
+    "rarity": "SR",
+    "gender": "male",
+    "ageGroup": "elder",
+    "tags": [
+      "wealth",
+      "lust",
+      "noble"
+    ],
+    "items": [
+      "tianxiang_lantern"
+    ],
+    "events": [
+      "ningfu_extravagance"
+    ],
+    "traitsHint": [
+      "lust"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你生于宁国府，乃贾敬之子，袭三品威烈将军爵位，是贾府族长。"
+      },
+      {
+        "age": 30,
+        "text": "父亲贾敬只顾在城外道观炼丹，宁国府内外大权尽数落入你手。"
+      },
+      {
+        "age": 38,
+        "text": "你把宁国府翻了个底朝天，骄奢淫逸，无所不为，连柳湘莲都说宁府“只有门口两个石狮子干净”。"
+      },
+      {
+        "age": 40,
+        "text": "秦可卿病逝，你不惜重金购置樯木棺材，还为贾蓉捐了个五品龙禁尉，风光大葬。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          35,
+          42
+        ],
+        "text": "你在会芳园摆宴听戏，杯觥交错间早把祖宗家法抛到脑后。"
+      }
+    ],
+    "branchNode": null,
+    "endings": {}
+  },
+  {
+    "id": "shishu",
+    "name": "侍书",
+    "rarity": "SR",
+    "gender": "female",
+    "ageGroup": "adult",
+    "tags": [
+      "maid",
+      "bold",
+      "loyal"
+    ],
+    "items": [],
+    "events": [],
+    "traitsHint": [
+      "capable"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你生于贾府，自幼口齿伶俐、心直口快。"
+      },
+      {
+        "age": 12,
+        "text": "你成了贾探春的贴身大丫鬟，随她住进秋爽斋。"
+      },
+      {
+        "age": 17,
+        "text": "抄检大观园当夜，王善保家的仗势欺人，你挺身而出，当众反唇相讥，把那老奴怼得哑口无言。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          13,
+          16
+        ],
+        "text": "你替探春收好海棠诗社的新稿，顺手给院里的芭蕉浇了水。"
+      }
+    ],
+    "branchNode": null,
+    "endings": {}
+  },
+  {
+    "id": "siqi",
+    "name": "司棋",
+    "rarity": "SR",
+    "gender": "female",
+    "ageGroup": "adult",
+    "tags": [
+      "maid",
+      "bold",
+      "tragic"
+    ],
+    "items": [
+      "pan_love_letter"
+    ],
+    "events": [
+      "siqi_expelled"
+    ],
+    "traitsHint": [
+      "bold"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你生在贾府家生子家庭，身材高大，性情刚烈。"
+      },
+      {
+        "age": 12,
+        "text": "你被派往迎春房中做大丫鬟，因主子懦弱，房里大小事常由你出面。"
+      },
+      {
+        "age": 16,
+        "text": "你因想吃一碗炖鸡蛋被厨房怠慢，便带小丫头大闹小厨房，毫不示弱。"
+      },
+      {
+        "age": 17,
+        "text": "抄检大观园时，王善保家的在你箱中搜出表弟潘又安的情书与信物，你面无惧色，坦然认下。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          13,
+          16
+        ],
+        "text": "你在紫菱洲替迎春整理棋具，见她不问世事，心中暗叹。"
+      }
+    ],
+    "branchNode": {
+      "age": 18,
+      "prompt": "你被逐出大观园后，潘又安找来愿与你相守，但母亲坚决反对。你选择：",
+      "choices": [
+        {
+          "label": "A. 撞墙殉情，死不妥协（原著方向）",
+          "endingId": "siqi_end_1"
+        },
+        {
+          "label": "B. 随潘又安私奔远走",
+          "endingId": "siqi_end_2"
+        }
+      ]
+    },
+    "endings": {
+      "siqi_end_1": {
+        "title": "刚烈殉情",
+        "summary": "你一头撞死在墙上，潘又安随即自刎，留下一段大观园中最烈的情殇。"
+      },
+      "siqi_end_2": {
+        "title": "远走高飞",
+        "summary": "你们连夜离开京城，虽清贫度日，却总算保住了性命与真情。"
+      }
+    }
+  }
+]

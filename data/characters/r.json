@@ -5,31 +5,207 @@
     "rarity": "R",
     "gender": "female",
     "ageGroup": "youth",
-    "tags": ["maid", "tragic"],
+    "tags": [
+      "maid",
+      "tragic"
+    ],
     "items": [],
-    "events": ["tianxianglou_shock"],
+    "events": [
+      "tianxianglou_shock"
+    ],
+    "traitsHint": [
+      "ill_luck"
+    ],
     "fixedNodes": [
-      { "age": 0, "text": "你出生在贫苦农家，父母皆为耕作之人。" },
-      { "age": 7, "text": "家乡荒年，父母以一两银子将你卖入贾府为婢。" },
-      { "age": 10, "text": "你侍奉新过门的秦氏，见她温和宽厚，心下安定。" },
-      { "age": 15, "text": "你往天香楼取物，撞见秦氏与贾珍私会，魂飞魄散。" }
+      {
+        "age": 0,
+        "text": "你出生在贫苦农家，父母皆为耕作之人。"
+      },
+      {
+        "age": 7,
+        "text": "家乡荒年，父母以一两银子将你卖入贾府为婢。"
+      },
+      {
+        "age": 10,
+        "text": "你侍奉新过门的秦氏，见她温和宽厚，心下安定。"
+      },
+      {
+        "age": 15,
+        "text": "你往天香楼取物，撞见秦氏与贾珍私会，魂飞魄散。"
+      },
+      {
+        "age": 17,
+        "text": "秦氏近日抱恙，你勤勉侍奉汤药，却从她的言语中隐隐觉得她已察觉你当年的惊见，心中愈发惶恐。"
+      }
     ],
     "randomPool": [
-      { "ageRange": [11, 14], "text": "秋日替秦氏晒衣检书，院中桂花落满衣襟。" }
+      {
+        "ageRange": [
+          11,
+          14
+        ],
+        "text": "秋日替秦氏晒衣检书，院中桂花落满衣襟。"
+      }
     ],
     "branchNode": {
       "age": 17,
       "prompt": "夜半秦氏骤逝，贾府大乱，贾珍哀恸失态。你打算：",
       "choices": [
-        { "label": "A. 自尽，将秘密带入地下", "endingId": "ruizhu_end_1" },
-        { "label": "B. 逃遁出府", "endingId": "ruizhu_end_2" },
-        { "label": "C. 愿为秦氏守孝", "endingId": "ruizhu_end_3" }
+        {
+          "label": "A. 自尽，将秘密带入地下",
+          "endingId": "ruizhu_end_1"
+        },
+        {
+          "label": "B. 逃遁出府",
+          "endingId": "ruizhu_end_2"
+        },
+        {
+          "label": "C. 愿为秦氏守孝",
+          "endingId": "ruizhu_end_3"
+        }
       ]
     },
     "endings": {
-      "ruizhu_end_1": { "title": "殉主全节", "summary": "烈性撞柱而亡，原著以此暗写警幻案前之义。" },
-      "ruizhu_end_2": { "title": "风声鹤唳", "summary": "潜逃数日后遭黑衣人灭口，无声消逝。" },
-      "ruizhu_end_3": { "title": "青灯伴灵", "summary": "与宝珠同守灵堂，余生再不问府外风云。" }
+      "ruizhu_end_1": {
+        "title": "殉主全节",
+        "summary": "烈性撞柱而亡，原著以此暗写警幻案前之义。"
+      },
+      "ruizhu_end_2": {
+        "title": "风声鹤唳",
+        "summary": "潜逃数日后遭黑衣人灭口，无声消逝。"
+      },
+      "ruizhu_end_3": {
+        "title": "青灯伴灵",
+        "summary": "与宝珠同守灵堂，余生再不问府外风云。"
+      }
     }
+  },
+  {
+    "id": "jiaoda",
+    "name": "焦大",
+    "rarity": "R",
+    "gender": "male",
+    "ageGroup": "elder",
+    "tags": [
+      "loyal",
+      "bold"
+    ],
+    "items": [],
+    "events": [
+      "jiaoda_curses"
+    ],
+    "traitsHint": [
+      "bold"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你从小跟着老宁国公上阵杀敌，曾从死人堆里把主子背出来，自己饿着肚子偷水给主子喝。"
+      },
+      {
+        "age": 55,
+        "text": "老主子们去后，府里后辈骄奢淫逸，无人把你这老功臣放在眼里，只派你做些粗杂差事。"
+      },
+      {
+        "age": 60,
+        "text": "送秦钟回家的夜里，你喝多了酒，指着宁国府大骂“爬灰的爬灰，养小叔子的养小叔子”，被小厮们塞了一嘴马粪。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          50,
+          59
+        ],
+        "text": "你坐在门房喝着劣酒，跟新来的小厮吹嘘当年在军中的战功。"
+      }
+    ],
+    "branchNode": null,
+    "endings": {}
+  },
+  {
+    "id": "liuwuer",
+    "name": "柳五儿",
+    "rarity": "R",
+    "gender": "female",
+    "ageGroup": "youth",
+    "tags": [
+      "maid",
+      "tragic",
+      "frail"
+    ],
+    "items": [],
+    "events": [
+      "rose_dew_case"
+    ],
+    "traitsHint": [
+      "frail"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你是大观园厨房柳家的女儿，生得眉清目秀，只是自幼体弱多病。"
+      },
+      {
+        "age": 15,
+        "text": "你一心想进怡红院当差，趁夜去芳官处取玫瑰露，却被林之孝家的当成贼抓了个正着。"
+      },
+      {
+        "age": 16,
+        "text": "虽然后来澄清了玫瑰露案，但经此惊吓，你的身体越发虚弱，不久便郁郁病故。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          11,
+          14
+        ],
+        "text": "你在厨房门边帮母亲择菜，远远望见怡红院方向飘来的丝竹声。"
+      }
+    ],
+    "branchNode": null,
+    "endings": {}
+  },
+  {
+    "id": "sier",
+    "name": "四儿",
+    "rarity": "R",
+    "gender": "female",
+    "ageGroup": "youth",
+    "tags": [
+      "maid",
+      "gentle"
+    ],
+    "items": [],
+    "events": [],
+    "traitsHint": [
+      "gentle"
+    ],
+    "fixedNodes": [
+      {
+        "age": 0,
+        "text": "你本名芸香，进怡红院后被贾宝玉改名为“四儿”，性格乖巧伶俐。"
+      },
+      {
+        "age": 14,
+        "text": "你在怡红院做粗使丫头，因嘴甜会说话，渐得宝玉喜爱。"
+      },
+      {
+        "age": 15,
+        "text": "你不小心说了句“同日生日就是夫妻”，被王夫人听闻后当作狐狸精一并逐出大观园。"
+      }
+    ],
+    "randomPool": [
+      {
+        "ageRange": [
+          12,
+          13
+        ],
+        "text": "你在怡红院廊下扫落花，顺便听晴雯和袭人拌嘴。"
+      }
+    ],
+    "branchNode": null,
+    "endings": {}
   }
 ]

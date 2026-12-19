@@ -1,0 +1,594 @@
+:root {
+  --paper: #f5efe3;
+  --ink: #2b231b;
+  --crimson: #8f2d2d;
+  --gold: #b88b4a;
+  --jade: #3c6461;
+  /* 全局默认浮岛大小；单宫殿可在下方各自类里覆盖 */
+  --palace-w: clamp(104px, 28vw, 152px);
+  --palace-ratio: 4 / 3;
+  --palace-hover-lift: -6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  background: radial-gradient(circle at 50% 15%, #e8f0ee 0%, #f5efe3 55%, #e6dcc8 100%);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 9 / 16;
+  max-height: calc(100svh - 24px);
+  margin: 12px auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.gate-scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: url("../../assets/scene/taixu.webp") center / cover no-repeat;
+  filter: url(#water-ripple-filter);
+}
+
+.jade-stairs,
+.gate-scene .pailou,
+.gate-scene .couplet-row,
+.gate-scene > .sub {
+  display: none;
+}
+
+.mist-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 252, 245, 0.14) 0%,
+    rgba(245, 239, 227, 0) 65%
+  );
+}
+
+/* 门洞内半透明“進入幻境”点击区 */
+.gate-portal-trigger {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: clamp(132px, 34vw, 168px);
+  height: clamp(132px, 34vw, 168px);
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 251, 243, 0.34) 0%,
+    rgba(255, 251, 243, 0.08) 68%,
+    transparent 100%
+  );
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.gate-portal-trigger:hover,
+.gate-portal-trigger:focus-visible {
+  transform: translate(-50%, -50%) scale(1.05);
+  background: radial-gradient(
+    circle,
+    rgba(255, 251, 243, 0.52) 0%,
+    rgba(255, 251, 243, 0.16) 70%,
+    transparent 100%
+  );
+  outline: none;
+}
+
+.portal-seal-text {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: "STKaiti", "KaiTi", "Noto Serif TC", serif;
+  font-size: clamp(22px, 6vw, 28px);
+  line-height: 1.15;
+  letter-spacing: 4px;
+  color: rgba(62, 48, 38, 0.56);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+  user-select: none;
+}
+
+.portal-col {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  white-space: nowrap;
+}
+
+/* 第二页：孽海情天 · 纯底图 + 四座浮岛宫殿 */
+.court-scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: url("../../assets/scene/niehai.webp") center / cover no-repeat;
+  filter: url(#water-ripple-filter);
+}
+
+/* 只关掉旧版遗留元素，不再关掉 .palace-card */
+.court-scene .gate-frame,
+.court-scene .gate-lintel,
+.court-scene .gate-pillar,
+.court-scene .gate-body,
+.court-scene .gate-portal,
+.court-scene .gate-threshold,
+.court-scene .couplet-vert,
+.court-scene .pailou-title,
+.court-scene .tunnel-wrap,
+.court-scene .palace-sides {
+  display: none !important;
+}
+
+/* 1. 梦入红楼 */
+.dream-portal-btn {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.dream-portal-btn:hover,
+.dream-portal-btn:focus-visible {
+  transform: translate(-50%, -50%) scale(1.06);
+  filter: drop-shadow(0 0 12px rgba(255, 248, 224, 0.9));
+  outline: none;
+}
+
+/* 四司浮岛总容器 */
+.court-scene .palaces-layer,
+.court-scene .four-palaces {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 单个浮岛基础态：恢复显示、去框、去红底、可点击 */
+.court-scene .palace-card,
+.court-scene .scroll-btn,
+.court-scene .four-palaces-item {
+  position: absolute !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  width: clamp(104px, 28vw, 152px) !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3 !important;
+  max-width: none !important;
+  max-height: none !important;
+  z-index: 6;
+}
+
+/* 宫殿插图本体：原样完整显示 */
+.court-scene .palace-card img,
+.court-scene .scroll-btn img,
+.court-scene .four-palaces-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(90, 62, 34, 0.18));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.court-scene .palace-card:hover img,
+.court-scene .scroll-btn:hover img,
+.court-scene .four-palaces-item:hover img {
+  transform: translateY(-6px) scale(1.03);
+  filter: drop-shadow(0 14px 22px rgba(90, 62, 34, 0.26));
+}
+
+/* 四座浮岛坐标（避开牌坊、“紅樓夢入”与底部“離開幻境”） */
+.court-scene .palace-card:nth-child(1),
+.court-scene .scroll-btn:nth-child(1),
+.court-scene .four-palaces-item:nth-child(1) {
+  top: 15% !important;
+  left: 3% !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+
+.court-scene .palace-card:nth-child(2),
+.court-scene .scroll-btn:nth-child(2),
+.court-scene .four-palaces-item:nth-child(2) {
+  top: 17% !important;
+  right: 3% !important;
+  left: auto !important;
+  bottom: auto !important;
+}
+
+.court-scene .palace-card:nth-child(3),
+.court-scene .scroll-btn:nth-child(3),
+.court-scene .four-palaces-item:nth-child(3) {
+  top: 56% !important;
+  left: 5% !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+
+.court-scene .palace-card:nth-child(4),
+.court-scene .scroll-btn:nth-child(4),
+.court-scene .four-palaces-item:nth-child(4) {
+  top: 58% !important;
+  right: 5% !important;
+  left: auto !important;
+  bottom: auto !important;
+}
+
+.court-scene .palace-count,
+.court-scene .scroll-count {
+  position: relative;
+  margin-top: -6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+  border-radius: 999px;
+  background: rgba(255, 251, 244, 0.88);
+  border: 1px solid rgba(155, 118, 74, 0.35);
+  color: #563e24;
+  z-index: 2;
+}
+
+/* 3. 底部半透明繁体“離開幻境” */
+.court-exit-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 251, 243, 0.24);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.court-exit-btn:hover,
+.court-exit-btn:focus-visible {
+  transform: translateX(-50%) translateY(-2px);
+  background: rgba(255, 251, 243, 0.42);
+  outline: none;
+}
+
+.exit-seal-text {
+  font-family: "STKaiti", "KaiTi", "Noto Serif TC", serif;
+  font-size: clamp(16px, 4.4vw, 20px);
+  letter-spacing: 5px;
+  color: rgba(62, 48, 38, 0.62);
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+  user-select: none;
+}
+
+/* 通用卡片、按钮与传记节点 */
+.card {
+  background: rgba(255, 252, 245, 0.94);
+  border: 1px solid #d8c8ad;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+button.action-btn,
+.card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid var(--gold);
+  background: var(--crimson);
+  color: #fffaf0;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button.action-btn.secondary,
+.card button.secondary {
+  background: transparent;
+  color: #5c4931;
+  border-color: #cbb89a;
+}
+
+.node {
+  line-height: 1.8;
+  font-size: 15px;
+  border-bottom: 1px dashed #e2d5be;
+  padding: 8px 0;
+}
+
+.age {
+  color: var(--crimson);
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+@media (max-width: 390px) {
+  .gate-body {
+    grid-template-columns: 26px minmax(0, 1fr) 26px;
+  }
+
+  .palace-sides {
+    gap: 8px;
+  }
+}
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.page-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(250, 244, 232, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(154, 118, 72, 0.35);
+}
+
+.page-topbar h1 {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-topbar .topbar-back-btn {
+  flex: 0 0 auto;
+  width: auto;
+  margin-top: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(143, 45, 45, 0.45);
+  background: rgba(255, 250, 240, 0.95);
+  color: #6e2727;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.card.page-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 24px;
+}
+
+.cloud-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.cloud-curtain.is-closing {
+  opacity: 0.94;
+}
+
+.cloud-curtain.is-open {
+  opacity: 0;
+}
+
+.curtain-panel {
+  flex: 1;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(252, 253, 255, 0.86) 60%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  filter: blur(18px);
+  transform: translateX(0) scaleX(1.2);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cloud-curtain.is-closing .curtain-left,
+.cloud-curtain.is-closing .curtain-right {
+  transform: translateX(0) scaleX(1.2);
+}
+
+.cloud-curtain.is-open .curtain-left {
+  transform: translateX(-115%) scaleX(1.25);
+}
+
+.cloud-curtain.is-open .curtain-right {
+  transform: translateX(115%) scaleX(1.25);
+}
+
+.court-scene .palace-scroll {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: var(--palace-w);
+  aspect-ratio: var(--palace-ratio);
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  overflow: visible;
+  z-index: 6;
+  transition: transform 0.3s ease;
+}
+
+.court-scene .palace-scroll:hover,
+.court-scene .palace-scroll:focus-visible {
+  transform: translateY(var(--palace-hover-lift));
+  outline: none;
+}
+
+/* 宫殿插图：整块参与点击，去框去裁切 */
+.court-scene .palace-scroll img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(90, 62, 34, 0.18));
+  transition: filter 0.3s ease;
+}
+
+.court-scene .palace-scroll:hover img,
+.court-scene .palace-scroll:focus-visible img {
+  filter: drop-shadow(0 14px 22px rgba(90, 62, 34, 0.28));
+}
+
+
+/* 若你已经在 DOM 里写了独立计数/标签元素，顺手保持纯提示且不挡点击 */
+.court-scene .palace-scroll .palace-count,
+.court-scene .palace-scroll .scroll-count,
+.court-scene .palace-scroll .palace-label {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   各宫殿独立位置与大小参数（按需直接改 top / left / right / --palace-w）
+   -------------------------------------------------------------------------- */
+
+/* 1. 春感司（左上） */
+.court-scene .palace-chunyuan {
+  --palace-w: clamp(100px, 20vw, 200px);
+  top: 30%;
+  left: -6%;
+}
+
+/* 2. 薄命司（左下） */
+.court-scene .palace-boming {
+  --palace-w: clamp(150px, 40vw, 280px);
+  top: 56%;
+  left: -6%;
+
+}
+
+/* 3. 秋悲司（右上） */
+.court-scene .palace-qiubei {
+  --palace-w: clamp(150px, 28vw, 220px);
+  top: 34%;
+  right: -8%;
+}
+
+/* 4. 痴情司（右下） */
+.court-scene .palace-chiqing {
+  --palace-w: clamp(150px, 30vw, 252px);
+  top: 62%;
+  right: -8%;
+}
+
+.court-scene .palace-scroll .palace-caption {
+  position: relative;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 251, 243, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 2px 10px rgba(92, 68, 40, 0.14);
+  font-family: "STKaiti", "KaiTi", "Noto Serif TC", serif;
+  font-size: clamp(12px, 3.2vw, 14px);
+  line-height: 1.25;
+  letter-spacing: 2px;
+  color: rgba(62, 48, 38, 0.82);
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.court-scene .palace-scroll .palace-progress {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 0.86em;
+  letter-spacing: 0.5px;
+  color: rgba(92, 68, 40, 0.78);
+}
